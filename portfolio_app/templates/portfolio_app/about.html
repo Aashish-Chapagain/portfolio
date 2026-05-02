@@ -1,0 +1,39 @@
+{% extends 'portfolio_app/base.html' %}
+
+{% block title %}About | {{ profile.name }}{% endblock %}
+
+{% block content %}
+  <section class="split reveal">
+    <div>
+      <h1>About</h1>
+      <p class="lead">{{ profile.summary }}</p>
+      <p>
+        I focus on applied AI, building RAG systems, fine-tuning models, and deploying ML/DL solutions.
+        My work blends fast experimentation with reliable pipelines and measurable results.
+      </p>
+    </div>
+    <div class="card">
+      <h2>Skills</h2>
+      <ul class="tag-list">
+        {% for skill in profile.skills %}
+          <li>{{ skill }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="grid reveal">
+    <div class="panel">
+      <h2>Principles</h2>
+      <p>Ship iteratively, validate with data, and keep systems reliable.</p>
+    </div>
+    <div class="panel">
+      <h2>Tooling</h2>
+      <p>Python, ML/DL stacks, vector databases, and Django for AI products.</p>
+    </div>
+    <div class="panel">
+      <h2>Currently</h2>
+      <p>Open to AI/ML, LLM engineering, and AI backend roles.</p>
+    </div>
+  </section>
+{% endblock %}

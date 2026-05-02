@@ -1,0 +1,55 @@
+{% extends 'portfolio_app/base.html' %}
+{% load static %}
+
+{% block title %}Home | {{ profile.name }}{% endblock %}
+
+{% block content %}
+  <section class="hero reveal">
+    <div class="hero-text">
+      <p class="eyebrow">{{ profile.role }}</p>
+      <h1>{{ profile.name }}</h1>
+      <p class="lead">{{ profile.tagline }}</p>
+      <p class="summary">{{ profile.summary }}</p>
+      <div class="cta-row">
+        <a class="button" href="{% url 'projects' %}">View Projects</a>
+        <a class="button ghost" href="{% url 'contact' %}">Contact Me</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="card-title">Focus</div>
+      <ul class="card-list">
+        {% for skill in profile.skills %}
+          <li>{{ skill }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="grid reveal">
+    <div class="panel">
+      <h2>Selected Work</h2>
+      <p>Fast projects, practical tooling, and experiments in code.</p>
+    </div>
+    {% for project in projects %}
+      <article class="project-card">
+        <h3>{{ project.name }}</h3>
+        <p class="project-meta">{{ project.stack }}</p>
+        <p>{{ project.summary }}</p>
+        <a href="{{ project.link }}" target="_blank" rel="noreferrer">See repository</a>
+      </article>
+    {% endfor %}
+  </section>
+
+  <section class="timeline reveal">
+    <h2>Now</h2>
+    <div class="timeline-grid">
+      {% for item in timeline %}
+        <div class="timeline-item">
+          <p class="timeline-year">{{ item.year }}</p>
+          <p class="timeline-title">{{ item.title }}</p>
+          <p>{{ item.detail }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}
